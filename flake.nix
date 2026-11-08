@@ -84,7 +84,7 @@
               # 400/400 byte-for-byte vs plain greedy).
               eagle = {
                 head = "/opt/granite4-rtx-4070-ti-super/eagle/heads/r10.safetensors";
-                k = 6;
+                k = 4;
               };
             };
           })
