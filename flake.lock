@@ -5,16 +5,15 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1794105291,
+        "lastModified": 1794106040,
         "narHash": "sha256-lmSajo1RIRsQJUHl5yYAzsiINEuqnjvrXs2sl481Kcw=",
         "owner": "celesrenata",
         "repo": "granite-4-rtx-4070-ti-super",
-        "rev": "e5aee3caaccbdb904f3d452cf40cbef905a5fd6b",
+        "rev": "e5bb58a17c0d4b1bcc159b4b7ce9972a7420eb95",
         "type": "github"
       },
       "original": {
         "owner": "celesrenata",
-        "ref": "paged-kv-arena",
         "repo": "granite-4-rtx-4070-ti-super",
         "type": "github"
       }
