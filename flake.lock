@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1794167891,
-        "narHash": "sha256-AEW9tZk9+P+F4llKLUUff0hlAQ6Yjmv33nIvzKWC/EA=",
+        "lastModified": 1794170528,
+        "narHash": "sha256-j1Cz67Z7L3oCmmH03TCjDk/Y3Dvx17+UgcqH6kT4emA=",
         "owner": "celesrenata",
         "repo": "granite-4-rtx-4070-ti-super",
-        "rev": "2d5b3cf7770c0d07f804ddcf9c7e32ab750eca75",
+        "rev": "cec9a7760fd04d78df9ee4c155cdf6fa562934c7",
         "type": "github"
       },
       "original": {
