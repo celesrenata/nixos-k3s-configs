@@ -6,7 +6,7 @@
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
     # Replacement for the exo distributed inference cluster (decommissioned
     # 2026-10-22): Granite 4.2 8B API service on gremlin-1.
-    granite4.url = "github:celesrenata/granite-4-rtx-4070-ti-super";
+    granite4.url = "github:celesrenata/granite-4-rtx-4070-ti-super/paged-kv-arena";
     sops-nix.url = "github:Mic92/sops-nix";
     i915-sriov.url = "github:strongtz/i915-sriov-dkms?ref=2026.11.05";
   };
@@ -71,7 +71,12 @@
               package = granite4.packages.${system}.api;
               enginePackage = granite4.packages.${system}.engine-cuda;
               checkpoint = "/opt/granite4-rtx-4070-ti-super/ckpt";
-              maxContext = 32768;  # measured ceiling ~32768 pool on this 16 GiB card (docs/memory.md)
+              maxContext = 32768;  # positions per session
+              # Two resident 32k conversations, each with its own EAGLE head, on
+              # ONE shared KV pool (2 x 32768 positions) + one draft-KV pool.
+              # KV8 (int8) storage makes the 65536-position pool fit (5.2 GiB).
+              sessions = 2;
+              kv8 = true;
               listenAddress = "0.0.0.0";
               listenPort = 2701;
               # Speculative decoding: r8 EAGLE draft head (union of both
