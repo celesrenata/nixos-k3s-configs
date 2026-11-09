@@ -45,17 +45,25 @@ in
 
       # Speed / concurrency / KV pool balance, measured on this card
       # (granite4 docs/deployment.md, "Serve config balance", 2026-11-09):
-      # three 64K slots on an oversubscribed 120K int4 pool. Peak 15954 of
-      # 16376 MiB (below the old 2 x 64K / 128K config's 16016), two ~55K
-      # agents stay resident at once plus a third slot for a sub-agent or
-      # chat (+38% aggregate tok/s), same single-stream speed and prefill.
-      # When the pool runs short an idle slot's cache is evicted (it
-      # re-prefills next turn) and a request waits while running requests
-      # hold the pages it needs.
-      kv4 = true;              # int4 KV: 2x the positions of KV8, same long-context decode
+      # three 64K slots on an oversubscribed pool; two ~55K agents stay
+      # resident at once plus a third slot for a sub-agent or chat. When the
+      # pool runs short an idle slot's cache is evicted (it re-prefills next
+      # turn) and a request waits while running requests hold the pages it
+      # needs.
+      #
+      # 2026-11-09: KV format K5:V4 (kv5) instead of int4 (kv4). The int4 K
+      # cache carried almost all of int4's quantization damage (it flipped the
+      # top token on ~15% of positions in the reference-model study); K5:V4
+      # recovers int8-class output quality for 47.5 vs 42.5 KiB/position. The
+      # pool is 114688 positions (1792 pages) instead of 122880: two concurrent
+      # 54.9K-token agents both stay resident (resubmission 0.7 s vs ~58 s),
+      # peak 15999 of 16376 MiB. Evidence: granite4 docs/kv-k5v4.md.
+      # Roll back: services.granite4-rtx.kv4 = true; kvPoolTokens = 122880;
+      # (or `nixos-rebuild switch --rollback`).
+      kv5 = true;
       maxContext = 65536;      # positions (prompt + completion) per request
       sessions = 3;
-      kvPoolTokens = 122880;   # < 3 x 65536: oversubscribed on purpose
+      kvPoolTokens = 114688;   # < 3 x 65536: oversubscribed on purpose
 
       # Speculative decoding: EAGLE r12 head. Tree drafting uses its tuned
       # trees (k 4 and 5 measured identical). int4 draft KV: ~1% accept rate,
