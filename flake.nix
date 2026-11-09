@@ -83,7 +83,7 @@
               # serving-style prompt families; 251.5 tok/s / 3.61x at K=6,
               # 400/400 byte-for-byte vs plain greedy).
               eagle = {
-                head = "/opt/granite4-rtx-4070-ti-super/eagle/heads/r10.safetensors";
+                head = "/opt/granite4-rtx-4070-ti-super/eagle/heads/r11.safetensors";
                 k = 4;
               };
             };
