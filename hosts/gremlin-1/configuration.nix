@@ -4,8 +4,7 @@
   imports = [
     ./sops.nix
     ./hardware-configuration.nix
-    # Open the granite4-rtx API port on the LAN (firewall is scoped here;
-    # the service itself is configured in the flake: services.granite4-rtx).
+    # Granite 4.2 8B API (services.granite4-rtx) + its LAN port.
     ./granite4-rtx.nix
     ./qdrant.nix
     # Qdrant 1.20 TurboQuant sidecar (bench/experiments) on 6433/6434.
@@ -18,7 +17,7 @@
     # ArcForge host-native audio (STT/TTS) on CPU, ports 10300/10200.
     ./arcforge-audio-slice.nix
     # ada-inference.nix removed 2026-10-22: replaced by the granite4-rtx
-    # NixOS module (services.granite4-rtx) added in the flake for gremlin-1.
+    # NixOS module (services.granite4-rtx, ./granite4-rtx.nix).
     #./wyoming.nix
     ./opencode.nix
   ];
