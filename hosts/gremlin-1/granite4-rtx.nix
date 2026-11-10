@@ -15,7 +15,7 @@ in
     # Open the API port on the LAN (the shared modules/networking.nix
     # firewall applies to every gremlin, so it is scoped here).
     networking.firewall.allowedTCPPorts = [
-      2701    # granite4-rtx chat-completions API (GPU engine, EAGLE r12 head)
+      2701    # granite4-rtx chat-completions API (GPU engine, EAGLE r15long head)
     ];
   }
 
@@ -61,15 +61,15 @@ in
       # Roll back: services.granite4-rtx.kv4 = true; kvPoolTokens = 122880;
       # (or `nixos-rebuild switch --rollback`).
       kv5 = true;
-      maxContext = 65536;      # positions (prompt + completion) per request
+      maxContext = 131072;     # positions per request: the checkpoint window (2026-11-10)
       sessions = 3;
-      kvPoolTokens = 114688;   # < 3 x 65536: oversubscribed on purpose
+      kvPoolTokens = 147456;   # < 3 x 131072: oversubscribed on purpose; largest pool that fits (150528 starves prefill scratch); peak 15.9 of 16.0 GiB
 
-      # Speculative decoding: EAGLE r12 head. Tree drafting uses its tuned
+      # Speculative decoding: EAGLE r15long head (r12 + long-context records, 96d3459). Tree drafting uses its tuned
       # trees (k 4 and 5 measured identical). int4 draft KV: ~1% accept rate,
       # needed for the VRAM headroom at this pool size.
       eagle = {
-        head = "/opt/granite4-rtx-4070-ti-super/eagle/heads/r12.safetensors";
+        head = "/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors";  # rollback: r12.safetensors
         k = 4;
         draftKv = 4;
       };
