@@ -45,6 +45,7 @@ in {
   imports = [
     ./i915-sriov.nix
     ./i915-sriov-simple-fix.nix
+    ./gpu-unlock.nix
   ];
 
   options.gremlin.graphics = {
