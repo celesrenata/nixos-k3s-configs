@@ -61,8 +61,8 @@ in
       # Roll back: services.granite4-rtx.kv4 = true; kvPoolTokens = 122880;
       # (or `nixos-rebuild switch --rollback`).
       kv5 = true;
-      maxContext = 131072;     # positions per request: the checkpoint window (2026-11-10)
-      sessions = 3;
+      maxContext = 147456;     # positions per request: the checkpoint window (2026-11-10)
+      sessions = 1;
       kvPoolTokens = 147456;   # < 3 x 131072: oversubscribed on purpose; largest pool that fits (150528 starves prefill scratch); peak 15.9 of 16.0 GiB
 
       # Speculative decoding: EAGLE r15long head (r12 + long-context records, 96d3459). Tree drafting uses its tuned
