@@ -4,6 +4,8 @@
   imports = [
     ./arcforge-slice.nix
     ./arcforge-rerank-slice.nix
+    # ArcForge host-native audio (STT/TTS) on the Arc GPU, ports 10300/10200.
+    ./arcforge-audio-slice.nix
     ./hardware-configuration.nix
   ];
 
