@@ -21,6 +21,7 @@ let
   inherit (pkgs) writeText writeShellScript bash python314;
   espeakNg = pkgs."espeak-ng";
   coreutils = pkgs.coreutils;
+  curl = pkgs.curl;
   ffmpeg = pkgs.ffmpeg;
 
   # OpenVINO GPU EP support. The Python `openvino` package dlopens the native
@@ -143,8 +144,9 @@ in
           "TTS_BASE_ENV=${ttsBaseEnv}"
           "MODEL_DIR=/var/lib/arcforge-audio/stt-models"
           "HF_HOME=/var/lib/arcforge-audio/hf-cache"
-          # kokoro-onnx load-sanity shells out to espeak for phonemization.
-          "PATH=${espeakNg}/bin:${coreutils}/bin"
+          # kokoro-onnx load-sanity shells out to espeak for phonemization;
+          # weight downloads use curl (not in the default systemd PATH).
+          "PATH=${espeakNg}/bin:${coreutils}/bin:${curl}/bin"
           "ESPEAK_LIB=${espeakNg}/lib/libespeak-ng.so"
           "ESPEAK_DATA=${espeakNg}/share/espeak-ng-data"
         ];
