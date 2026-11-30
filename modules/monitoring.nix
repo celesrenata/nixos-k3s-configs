@@ -19,8 +19,17 @@ in
     enable = true;
     port = 9995;
     nutServer = "127.0.0.1";
+    nutVariables = [
+      "battery.charge"
+      "battery.runtime"
+      "battery.voltage"
+      "battery.voltage.nominal"
+      "input.voltage"
+      "input.voltage.nominal"
+      "ups.load"
+      "ups.status"
+    ];
     extraFlags = [
-      "--nut.vars_enable=battery.charge,battery.runtime,battery.voltage,battery.voltage.nominal,input.voltage,input.voltage.nominal,ups.load,ups.status"
       "--web.telemetry-path=/metrics"
       "--web.exporter-telemetry-path=/exporter_metrics"
     ];
