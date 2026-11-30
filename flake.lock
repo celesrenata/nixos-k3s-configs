@@ -5,17 +5,14 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1794332631,
-        "narHash": "sha256-U+2j8FlwaWq6o6dgor9enTX1pFBxBqK76pjqorWdQ4U=",
-        "owner": "celesrenata",
-        "repo": "granite-4-rtx-4070-ti-super",
-        "rev": "9b0371c352fd6b4eba7c743bc9056fe09e9d737b",
-        "type": "github"
+        "lastModified": 1796031930,
+        "narHash": "sha256-YKAVQDfnJELF+Q5Y564kDhMOAPF0hY500grxM/WblAE=",
+        "path": "/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab",
+        "type": "path"
       },
       "original": {
-        "owner": "celesrenata",
-        "repo": "granite-4-rtx-4070-ti-super",
-        "type": "github"
+        "path": "/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab",
+        "type": "path"
       }
     },
     "i915-sriov": {

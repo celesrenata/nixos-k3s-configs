@@ -61,9 +61,9 @@ in
       # Roll back: services.granite4-rtx.kv4 = true; kvPoolTokens = 122880;
       # (or `nixos-rebuild switch --rollback`).
       kv5 = true;
-      maxContext = 147456;     # positions per request: the checkpoint window (2026-11-10)
-      sessions = 1;
-      kvPoolTokens = 147456;   # < 3 x 131072: oversubscribed on purpose; largest pool that fits (150528 starves prefill scratch); peak 15.9 of 16.0 GiB
+      maxContext = 65536;      # P6 stage 4 (was 147456): shipped reader shape, 3 sessions x 64K
+      sessions = 3;
+      kvPoolTokens = 139264;   # P6 stage 4 (was 147456): shipped reader shape pool; reserve >= 512 MiB at the worst workload is checked at activation
 
       # Speculative decoding: EAGLE r15long head (r12 + long-context records, 96d3459). Tree drafting uses its tuned
       # trees (k 4 and 5 measured identical). int4 draft KV: ~1% accept rate,
@@ -72,6 +72,18 @@ in
         head = "/opt/granite4-rtx-4070-ti-super/eagle/heads/r15long.safetensors";  # rollback: r12.safetensors
         k = 4;
         draftKv = 4;
+      };
+      # P6 stage 4 (2026-11-30): engine flag stack of the shipped reader shape (granite4 docs/p6.md,
+      # docs/p6-results/staging). Prefix cache stays ON: G4_FORCE_REPREFILL is not set here.
+      # Cache-off is one line: add G4_FORCE_REPREFILL = "1"; below. Roll back to the pre-P6 shape: nixos-rebuild switch --rollback (gen 810).
+      extraEnvironment = {
+        G4_ATTN_SPLIT_TPS = "9";
+        G4_REQUIRE_PREFILL_SCRATCH = "1";
+        G4_SELFCHECK_PREFILL = "1";
+        G4_MIN_RESERVE_MIB = "256";
+        G4_PREFILL_ATTN_VEC = "1";
+        G4_PREFILL_GEMM_BM = "128";
+        G4_PREFILL_ALIAS = "1";
       };
     };
   })
