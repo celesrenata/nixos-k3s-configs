@@ -7,7 +7,7 @@
     # Replacement for the exo distributed inference cluster (decommissioned
     # 2026-10-22): Granite 4.2 8B API service on gremlin-1, configured in
     # hosts/gremlin-1/granite4-rtx.nix (reached there through `inputs`).
-    granite4.url = "github:celesrenata/granite-4-rtx-4070-ti-super";
+    granite4.url = "path:/opt/granite4-rtx-4070-ti-super/engine-src/p6-c5ca3ab";  # P6 stage 4: git archive of Granite p6 c5ca3ab (tracked files, MANIFEST beside it); was github:celesrenata/granite-4-rtx-4070-ti-super (rev 9b0371c)
     sops-nix.url = "github:Mic92/sops-nix";
     i915-sriov.url = "github:strongtz/i915-sriov-dkms?ref=2026.11.05";
   };
