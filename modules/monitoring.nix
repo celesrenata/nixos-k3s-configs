@@ -41,8 +41,8 @@ in
     extraConfig = {
       inputs.exec = {
         commands = [ "${intel-gpu-stats}" ];
-        interval = "10s";
-        timeout = "10s";
+        interval = "60s";
+        timeout = "30s";
         data_format = "influx";
       };
 

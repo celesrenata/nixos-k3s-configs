@@ -9,7 +9,7 @@
     # hosts/gremlin-1/granite4-rtx.nix (reached there through `inputs`).
     granite4.url = "github:celesrenata/granite-4-rtx-4070-ti-super/030cb673ea8ac8e8f0e54035e6e26f3e80bf04ef";  # models-ctx (tag granite-gen813-models-ctx), pinned by rev in flake.lock; previous c5ca3ab4ed281524a3b653243eb204292b9e13b5 (tag granite-gen812-p6)
     sops-nix.url = "github:Mic92/sops-nix";
-    i915-sriov.url = "github:strongtz/i915-sriov-dkms?ref=2026.11.05";
+    i915-sriov.url = "github:strongtz/i915-sriov-dkms?ref=2026.11.26";
   };
 
   outputs = { self, nixpkgs, nixpkgs-stable, granite4, sops-nix, i915-sriov, ... }@inputs: 

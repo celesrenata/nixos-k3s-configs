@@ -5,7 +5,7 @@
     ./sops.nix
     ./hardware-configuration.nix
     # Granite 4.2 8B API (services.granite4-rtx) + its LAN port.
-    ./granite4-rtx.nix
+    #./granite4-rtx.nix
     ./qdrant.nix
     # Qdrant 1.20 TurboQuant sidecar (bench/experiments) on 6433/6434.
     ./qdrant-turbo.nix

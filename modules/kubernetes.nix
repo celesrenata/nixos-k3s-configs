@@ -102,6 +102,7 @@ in
       k3s.serviceConfig.TimeoutStopSec = "180s";
       containerd.environment = {
         SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+        GODEBUG = "madvdontneed=0"; # Go runtime: MADV_FREE, fewer TLB-shootdown IPIs
       };
       # Uncordon node after k3s starts back up
       k3s-uncordon = {

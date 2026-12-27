@@ -163,7 +163,7 @@ in
       # docker run --rm can leave a stale container on an unclean stop, which
       # then blocks the port bind on restart. Force-remove before starting.
       ExecStartPre = "-${pkgs.docker}/bin/docker rm -f harp-agent";
-      ExecStart = "${pkgs.docker}/bin/docker run --rm --name harp-agent -e HP_SHARED_KEY -e NC_INSTANCE_URL=https://nextcloud.celestium.life -p 8780:8780 -p 8782:8782 -v /var/run/docker-gpu.sock:/var/run/docker.sock ghcr.io/nextcloud/nextcloud-appapi-harp:release";
+      ExecStart = "${pkgs.docker}/bin/docker run --rm --health-interval=60s --name harp-agent -e HP_SHARED_KEY -e NC_INSTANCE_URL=https://nextcloud.celestium.life -p 8780:8780 -p 8782:8782 -v /var/run/docker-gpu.sock:/var/run/docker.sock ghcr.io/nextcloud/nextcloud-appapi-harp:release";
       ExecStopPost = "-${pkgs.docker}/bin/docker rm -f harp-agent";
       Restart = "always";
       RestartSec = "10";
@@ -184,7 +184,7 @@ in
     serviceConfig = {
       EnvironmentFile = config.sops.templates."harp-fta.env".path;
       ExecStartPre = "-${pkgs.docker}/bin/docker rm -f harp-agent-fta";
-      ExecStart = "${pkgs.docker}/bin/docker run --rm --name harp-agent-fta -e HP_SHARED_KEY -e NC_INSTANCE_URL=https://fta.celestium.life -p 8790:8780 -p 8792:8782 -v /var/run/docker-gpu.sock:/var/run/docker.sock ghcr.io/nextcloud/nextcloud-appapi-harp:release";
+      ExecStart = "${pkgs.docker}/bin/docker run --rm --health-interval=60s --name harp-agent-fta -e HP_SHARED_KEY -e NC_INSTANCE_URL=https://fta.celestium.life -p 8790:8780 -p 8792:8782 -v /var/run/docker-gpu.sock:/var/run/docker.sock ghcr.io/nextcloud/nextcloud-appapi-harp:release";
       ExecStopPost = "-${pkgs.docker}/bin/docker rm -f harp-agent-fta";
       Restart = "always";
       RestartSec = "10";

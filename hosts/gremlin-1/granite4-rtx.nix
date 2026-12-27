@@ -62,8 +62,8 @@ in
       # (or `nixos-rebuild switch --rollback`).
       kv5 = true;
       maxContext = 65536;      # P6 stage 4 (was 147456): shipped reader shape, 3 sessions x 64K
-      sessions = 3;
-      kvPoolTokens = 139264;   # P6 stage 4 (was 147456): shipped reader shape pool; reserve >= 512 MiB at the worst workload is checked at activation
+      sessions = 2;
+      kvPoolTokens = 131072;   # P6 stage 4 (was 147456): shipped reader shape pool; reserve >= 512 MiB at the worst workload is checked at activation
 
       # Speculative decoding: EAGLE r15long head (r12 + long-context records, 96d3459). Tree drafting uses its tuned
       # trees (k 4 and 5 measured identical). int4 draft KV: ~1% accept rate,
