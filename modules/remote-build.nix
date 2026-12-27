@@ -5,7 +5,7 @@ let
       hostName = "gremlin-1";
       systems = [ "x86_64-linux" "i686-linux" ];
       protocol = "ssh";
-      maxJobs = 16;
+      maxJobs = 8;
       speedFactor = 2;
       supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
       mandatoryFeatures = [ ];
@@ -14,7 +14,7 @@ let
       hostName = "gremlin-2";
       systems = [ "x86_64-linux" "i686-linux" ];
       protocol = "ssh";
-      maxJobs = 16;
+      maxJobs = 8;
       speedFactor = 2;
       supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
       mandatoryFeatures = [ ];
@@ -23,7 +23,7 @@ let
       hostName = "gremlin-3";
       systems = [ "x86_64-linux" "i686-linux" ];
       protocol = "ssh";
-      maxJobs = 16;
+      maxJobs = 8;
       speedFactor = 2;
       supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
       mandatoryFeatures = [ ];
@@ -32,7 +32,7 @@ let
       hostName = "gremlin-4";
       systems = [ "x86_64-linux" "i686-linux" ];
       protocol = "ssh";
-      maxJobs = 16;
+      maxJobs = 8;
       speedFactor = 2;
       supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
       mandatoryFeatures = [ ];

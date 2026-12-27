@@ -15,7 +15,7 @@
   # Enable Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.cores = 16;
-  nix.settings.max-jobs = 16;
+  nix.settings.max-jobs = 8;
   nix.settings.sandbox = "relaxed";
 
   # Disable store-path signature verification. Untrusted binary caches were
